@@ -15,7 +15,7 @@ enter_marks() {
     # Validate number of subjects
     while true
     do
-        read -r -p "Enter number of subjects: " count
+       read -r -p "Enter number of subjects: " count || exit 0
 
         if [[ "$count" =~ ^[1-9][0-9]*$ ]]; then
             break
@@ -33,8 +33,7 @@ enter_marks() {
         # Input and validate subject name
         while true
         do
-            read -r -p "Enter subject name: " subject
-
+           read -r -p "Enter subject name: " subject || exit 0
             if [[ -n "$subject" ]]; then
                 break
             else
@@ -45,8 +44,7 @@ enter_marks() {
         # Input and validate marks
         while true
         do
-            read -r -p "Enter marks out of 100: " mark
-
+            read -r -p "Enter marks out of 100: " mark || exit 0
             if [[ "$mark" =~ ^[0-9]{1,3}$ ]] &&
                [ "$mark" -le 100 ]; then
                 break

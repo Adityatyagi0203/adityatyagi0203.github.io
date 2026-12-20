@@ -17,7 +17,7 @@ calc_totals() {
     fi
 
     total=0
-
+    
     for mark in "${marks[@]}"
     do
         total=$((total + 10#$mark))
